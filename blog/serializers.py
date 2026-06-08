@@ -75,10 +75,3 @@ class BlogStatisticsSerializer(serializers.Serializer):
     total_views = serializers.IntegerField()
     top_posts = PostListSerializer(many=True)
     top_authors = UserSerializer(many=True)
-
-
-class CategoryStatisticsSerializer(serializers.Serializer):
-    category = serializers.CharField()
-    posts_count = serializers.IntegerField()
-    total_views = serializers.IntegerField()
-    avg_comments_per_post = serializers.FloatField()

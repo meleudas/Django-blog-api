@@ -1,15 +1,15 @@
-from rest_framework import generics, status
+from rest_framework import generics
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
-from django.db.models import Count, Sum, Avg, Q
+from django.db.models import Count, Sum, Q
 from django.contrib.auth.models import User
 from .models import Category, Post, Comment
 from .serializers import (
     UserSerializer, CategorySerializer,
     PostListSerializer, PostDetailSerializer,
     CommentSerializer,
-    BlogStatisticsSerializer, CategoryStatisticsSerializer
+    BlogStatisticsSerializer,
 )
 
 # ———————— READ-ONLY Endpoints ————————
