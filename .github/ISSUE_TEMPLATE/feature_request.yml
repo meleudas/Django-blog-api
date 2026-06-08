@@ -1,0 +1,26 @@
+name: Feature Request
+description: Запропонувати нову функцію
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Проблема / Use case
+      description: Яку проблему вирішує ця функція?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Запропоноване рішення
+      description: Як ви бачите реалізацію?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативи
+      description: Чи розглядали інші підходи?
