@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-django-insecure-docker-dev-key}
+      DEBUG: ${DEBUG:-True}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,web}
+    volumes:
+      - ./media:/app/media
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py populate_blog &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000"
