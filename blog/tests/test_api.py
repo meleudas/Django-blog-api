@@ -85,7 +85,7 @@ class TestBlogStatisticsView:
 class TestMyPostsView:
     def test_requires_authentication(self, api_client, published_post):
         response = api_client.get("/api/my-posts/")
-        assert response.status_code == 403
+        assert response.status_code == 401
 
     def test_returns_user_posts(self, api_client, user, published_post, draft_post):
         api_client.force_authenticate(user=user)

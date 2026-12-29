@@ -1,6 +1,8 @@
 
 from django.contrib import admin
-from .models import Category, Post, Comment
+
+from .models import Category, Comment, Post
+
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):

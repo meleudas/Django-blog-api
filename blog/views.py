@@ -1,15 +1,18 @@
-from rest_framework import generics
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
-from django.db.models import Count, Sum, Q
 from django.contrib.auth.models import User
-from .models import Category, Post, Comment
+from django.db.models import Count, Q, Sum
+from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from .models import Category, Comment, Post
 from .serializers import (
-    UserSerializer, CategorySerializer,
-    PostListSerializer, PostDetailSerializer,
-    CommentSerializer,
     BlogStatisticsSerializer,
+    CategorySerializer,
+    CommentSerializer,
+    PostDetailSerializer,
+    PostListSerializer,
+    UserSerializer,
 )
 
 # ———————— READ-ONLY Endpoints ————————
@@ -38,9 +41,9 @@ class PostCommentsView(generics.ListAPIView):
         return Comment.objects.filter(
             post_id=post_pk,
             is_approved=True,
-            parent__isnull=True  
+            parent__isnull=True
         ).select_related('author').prefetch_related(
-            'replies__author' 
+            'replies__author'
         )
 
 
