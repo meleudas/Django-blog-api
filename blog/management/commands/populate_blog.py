@@ -1,10 +1,13 @@
 # blog/management/commands/populate_blog.py
-from django.core.management.base import BaseCommand
+import random
+
 from django.contrib.auth.models import User
-from blog.models import Category, Post, Comment
+from django.core.management.base import BaseCommand
 from django.utils import timezone
 from django.utils.text import slugify
-import random
+
+from blog.models import Category, Comment, Post
+
 
 class Command(BaseCommand):
     help = 'Populate blog with sample data'
@@ -47,7 +50,7 @@ class Command(BaseCommand):
             category = random.choice(categories)
             content = f"Sample content for '{title}'. This is a long article about {category.name.lower()}. " * 10
             excerpt = f"Brief summary of '{title}' — key takeaways and insights."
-            status = 'published' if i < 18 else 'draft'  
+            status = 'published' if i < 18 else 'draft'
             post = Post.objects.create(
                 title=title,
                 slug=slugify(title),
@@ -65,10 +68,10 @@ class Command(BaseCommand):
 
         comments = []
         for i in range(50):
-            post = random.choice(posts[:18])  
+            post = random.choice(posts[:18])
             author = random.choice(users)
             content = f"This is comment #{i+1} on '{post.title}'. Great article!"
-            is_approved = random.choice([True, True, True, False])  
+            is_approved = random.choice([True, True, True, False])
             parent = None
             if i > 10 and random.random() < 0.2 and comments:
                 parent = random.choice(comments)

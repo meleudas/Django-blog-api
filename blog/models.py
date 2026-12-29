@@ -1,16 +1,18 @@
 # blog/models.py
-from django.db import models
-from django.contrib.auth.models import User
-from django.utils.text import slugify
-from django.utils import timezone
 import math
+
+from django.contrib.auth.models import User
+from django.db import models
+from django.utils import timezone
+from django.utils.text import slugify
+
 
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     slug = models.SlugField(max_length=100, unique=True, blank=True)
-    
+
     def save(self, *args, **kwargs):
         if not self.slug:
             # Генеруємо базовий slug

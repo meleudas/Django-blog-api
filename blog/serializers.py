@@ -1,7 +1,9 @@
 # blog/serializers.py
-from rest_framework import serializers
 from django.contrib.auth.models import User
-from .models import Category, Post, Comment
+from rest_framework import serializers
+
+from .models import Category, Comment, Post
+
 
 class UserSerializer(serializers.ModelSerializer):
     posts_count = serializers.SerializerMethodField()
@@ -39,7 +41,7 @@ class CommentSerializer(serializers.ModelSerializer):
         if hasattr(obj, 'replies'):
             replies = obj.replies.filter(is_approved=True)
         else:
-            replies = obj.comment_set.filter(is_approved=True)  
+            replies = obj.comment_set.filter(is_approved=True)
         return CommentSerializer(replies, many=True, context=self.context).data
 
 
@@ -60,7 +62,7 @@ class PostListSerializer(serializers.ModelSerializer):
 
 
 class PostDetailSerializer(PostListSerializer):
-    content = serializers.CharField()  
+    content = serializers.CharField()
 
     class Meta(PostListSerializer.Meta):
         fields = PostListSerializer.Meta.fields + ['content']
